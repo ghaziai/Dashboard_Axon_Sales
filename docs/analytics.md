@@ -24,6 +24,11 @@ ada uji validasi otomatis (`testing/validation/`) — lihat `docs/testing.md`.
 | Wawasan Lanjutan | Apakah produk terlaris (kuantitas) juga berpendapatan tertinggi? | `features/analytics/services/insights.ts` | `/insights` |
 | Wawasan Lanjutan | Korelasi jumlah pelanggan vs. pendapatan per perwakilan penjualan (Pearson) | `features/analytics/services/insights.ts` | `/insights` |
 
+## Filter dasbor
+Ikhtisar, Penjualan, Karyawan, Kantor, dan Wawasan Lanjutan dapat difilter
+berdasarkan tahun, lini produk, negara pelanggan, dan status pesanan
+(`lib/filters.ts`). Filter disimpan di URL.
+
 ## Belum tercakup
 - `sql/analytics.sql` (kueri SQL murni) masih kosong — agregasi saat ini
   dilakukan di TypeScript, bukan di database. Ini cukup untuk ukuran dataset

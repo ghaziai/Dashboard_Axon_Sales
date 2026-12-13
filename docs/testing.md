@@ -8,7 +8,7 @@ Dasbor tahap pertama dan data migrasi sudah tersedia (lihat README.md §5, §11)
 
 Lapisan **Unit** dan **Validasi data** sudah diimplementasikan dan terhubung
 ke CI (`.github/workflows/ci.yml`: lint → test → build → data validation).
-Lapisan **Integrasi** dan **Validasi analitik SQL** murni (`sql/analytics.sql`)
+Lapisan **Integrasi** mencakup render halaman. **Validasi analitik SQL** murni (`sql/analytics.sql`)
 masih *Pending* — lihat catatan per lapisan di bawah.
 
 ## Lapisan
@@ -18,7 +18,7 @@ masih *Pending* — lihat catatan per lapisan di bawah.
 | Unit | `testing/unit/` | Fungsi agregasi murni tiap fitur (`features/*/services/*.ts`) + `lib/format.ts` | **Diimplementasikan**, jalan di CI |
 | Validasi data | `testing/validation/data-quality.test.ts` (mirror `sql/tests.sql`) | NULL, nilai tidak valid (harga/kuantitas negatif), integritas FK/relasi, jumlah baris | **Diimplementasikan** (14 kueri), jalan di CI lewat `npm run test:validation`, pakai anon key sebagai GitHub Actions **Variable** (bukan Secret — lihat di bawah) |
 | Validasi analitik SQL | `testing/validation/` | Kueri agregasi (pendapatan/pesanan/kuantitas/pelanggan/produk) menghasilkan data yang konsisten dan benar | Sudah tercakup secara tidak langsung oleh lapisan Unit (agregasi dilakukan di `lib/data/sales-facts.ts` + `features/*/services/`, bukan di SQL — lihat `docs/architecture.md` → Model data). Belum ada kueri SQL analitik murni di `sql/analytics.sql` |
-| Integrasi | `testing/integration/` | Alur lintas fitur: filter → kueri → render, siklus CRUD dengan Supabase | Pending — menunggu fitur CRUD pertama (lihat Issue #1, #2) |
+| Integrasi | `testing/integration/` | Render halaman dasbor: filter → agregasi → tampilan, status kosong dan error (data contoh) | **Diimplementasikan**, jalan di CI. Siklus CRUD dengan Supabase masih Pending |
 | Build | CI (`npm run build`) | Kompilasi aplikasi dan pemeriksaan tipe (type-check) | Diimplementasikan |
 
 Setiap fitur wajib memiliki status *Loading*, *Empty* (kosong), *Error*, dan *Success* —

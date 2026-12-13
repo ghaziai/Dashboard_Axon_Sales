@@ -1,5 +1,5 @@
 # Uji Integrasi
 
-Alur lintas fitur (misalnya siklus penuh CRUD dengan Supabase, atau filter dasbor → kueri → rendering) dijalankan terutama pada branch `Testing` sebelum rilis dipromosikan ke `Deployment`.
+`pages.test.tsx` merender halaman Ikhtisar, Penjualan, Karyawan, Kantor, dan Wawasan Lanjutan dengan data contoh (Supabase diganti tiruan), lalu memeriksa alur filter → agregasi → render serta status kosong dan error. Dijalankan lewat `npm test`.
 
-**Status:** Belum diimplementasikan — menunggu koneksi Supabase dan fitur CRUD pertama.
+**Belum tercakup:** siklus CRUD terhadap Supabase asli.
